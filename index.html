@@ -72,11 +72,6 @@ const ME = {
   ],
 };
 
-   building: "tower" (башня) или "hall" (чертог)
-   roof:     "red", "blue", "gold", "violet"
-   stack:    технологии одной строкой, можно не указывать
-   private:  true - показать пометку «Приватный репозиторий» и замок на двери
-   links:    для закрытого проекта оставь пустой список [] */
 const PROJECTS = [
   {
     id: "nexify",
@@ -105,13 +100,12 @@ const PROJECTS = [
   },
 ];
 
-const HIDDEN = 2; // сколько руин в тумане показывать после проектов
+const HIDDEN = 2;
 
 const UI={
   en:{about:"About me",contact:"Contact",post:"Owl post",postText:"Write to me, the owl will deliver it.",hidden:"Hidden in the fog",hiddenText:"The next project will appear here. Come back after the release.",peek:"Look into the fog",open:"Open ",close:"Close",priv:"Private repository",keys:"Arrow keys to walk. Enter to open.",tap:"Tap where to go",places:"Places in the valley",title:" and the project valley",other:"RU",otherName:"Переключить на русский"},
   ru:{about:"Обо мне",contact:"Связаться",post:"Совиная почта",postText:"Напиши мне, сова доставит.",hidden:"Скрыто туманом",hiddenText:"Здесь появится следующий проект. Загляни после релиза.",peek:"Заглянуть в туман",open:"Открыть ",close:"Закрыть",priv:"Приватный репозиторий",keys:"Стрелки, чтобы идти. Enter, чтобы открыть.",tap:"Нажми, куда идти",places:"Места в долине",title:" и долина проектов",other:"EN",otherName:"Switch to English"}
 };
-/* Язык: ссылка ?lang=ru, потом прошлый выбор, потом язык системы. Всё, кроме русского, получает английский. */
 const pickLang=()=>{const q=new URLSearchParams(location.search).get("lang");if(UI[q])return q;
   try{const v=localStorage.getItem("lang");if(UI[v])return v}catch(e){}
   return /^ru\b/i.test(navigator.language||"")?"ru":"en"};
